@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>河北精创仪器制造有限公司 · 工程检测仪器研发制造</title>
+<meta name="description" content="河北精创仪器制造有限公司，专注公路、铁路与建筑工程检测仪器，以及大专院校、科研机构试验仪器的研发、生产与销售。国家级高新技术企业，ISO9001:2015 认证。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="河北精创仪器制造有限公司 · 工程检测仪器研发制造">
+<meta property="og:description" content="公路、铁路与建筑工程检测仪器，院校与科研机构试验仪器，研发 · 生产 · 定制一体化制造。">
+<meta property="og:image" content="assets/hero-factory.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143a8f'/%3E%3Cpath d='M18 22h28M32 22v22M18 44h28' stroke='%2331e0f0' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ===== 基础 ===== */
+:root{
+  --bg:#050912;
+  --bg-2:#070e1b;
+  --surface:rgba(255,255,255,.035);
+  --line:rgba(120,160,220,.16);
+  --line-strong:rgba(120,170,230,.32);
+  --txt:#e9eefa;
+  --muted:#93a5c0;
+  --cyan:#31e0f0;
+  --blue:#2f7dff;
+  --deep:#0a2a5e;
+  --radius:18px;
+  --max:1200px;
+  --ease:cubic-bezier(.16,.84,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-weight:400;
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(49,224,240,.28);color:#fff}
+.mono{font-family:"Space Grotesk","Noto Sans SC",sans-serif}
+
+/* 顶部滚动进度 */
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));box-shadow:0 0 14px rgba(49,224,240,.8)}
+
+/* 通用容器 */
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+section{position:relative;padding:clamp(72px,9vw,132px) 0}
+
+/* 背景网格与光晕 */
+.grid-bg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(120,170,230,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(120,170,230,.06) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 78%);
+  opacity:.9}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+
+/* ===== 导航 ===== */
+.nav{position:sticky;top:0;z-index:100;transition:background .4s var(--ease),backdrop-filter .4s, border-color .4s;
+  border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(5,9,18,.82);backdrop-filter:blur(16px) saturate(140%);border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:74px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(145deg,#1b4fd6,#0d2a63);border:1px solid rgba(120,190,255,.45);
+  box-shadow:0 0 0 1px rgba(49,224,240,.12) inset,0 8px 22px rgba(20,80,220,.35)}
+.logo-mark span{font-size:13px;font-weight:900;letter-spacing:.04em;line-height:1.05;text-align:center;color:#eaf6ff}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-txt b{font-size:15.5px;font-weight:700;letter-spacing:.02em}
+.brand-txt em{font-style:normal;font-size:9.5px;letter-spacing:.18em;color:var(--muted);font-family:"Space Grotesk",sans-serif}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{position:relative;padding:9px 14px;font-size:14px;color:#c3d2e8;border-radius:8px;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;
+  background:linear-gradient(90deg,var(--cyan),transparent);transform:scaleX(0);transform-origin:left;
+  transition:transform .45s var(--ease)}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:13.5px;
+  border:1px solid rgba(49,224,240,.45);color:#d8f7ff;background:rgba(49,224,240,.07);transition:.35s var(--ease)}
+.nav-cta:hover{background:rgba(49,224,240,.16);box-shadow:0 0 24px rgba(49,224,240,.28);transform:translateY(-1px)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);
+  animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:transparent;
+  align-items:center;justify-content:center;gap:4px;flex-direction:column;cursor:pointer}
+.burger i{display:block;width:17px;height:1.5px;background:#dbe8fb;transition:.3s}
+.mobile-menu{display:none;padding:8px 0 18px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 4px;border-bottom:1px solid rgba(120,160,220,.12);font-size:15px;color:#cfdcef}
+
+/* ===== Hero ===== */
+.hero{position:relative;display:flex;align-items:center;overflow:hidden;min-height:min(90vh,860px);
+  padding-top:clamp(44px,7vh,84px);padding-bottom:clamp(50px,7vh,84px)}
+.hero-bg{position:absolute;inset:-9%;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:blur(13px) saturate(.82) brightness(.4);
+  transform:scale(1.04)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 74% 24%,rgba(24,90,220,.3),transparent 58%),
+    linear-gradient(100deg,rgba(5,9,18,.98) 8%,rgba(5,9,18,.9) 46%,rgba(5,9,18,.6) 78%,rgba(5,9,18,.96) 100%),
+    linear-gradient(0deg,var(--bg) 2%,transparent 44%)}
+#heroCanvas{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.7}
+.hero-in{position:relative;z-index:2;width:min(var(--max),calc(100% - 48px));margin-inline:auto;
+  display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(26px,4vw,56px);align-items:center}
+
+/* 首屏实拍图卡 */
+.hero-visual{position:relative}
+.hero-visual::before{content:"";position:absolute;inset:-16% -10%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 52% 50%,rgba(31,107,255,.3),transparent 66%);filter:blur(34px)}
+.frame{position:relative;z-index:1;border-radius:20px;overflow:hidden;background:#0a1424;
+  border:1px solid rgba(130,195,255,.3);
+  box-shadow:0 34px 84px rgba(0,14,44,.66),0 0 0 1px rgba(49,224,240,.07) inset;
+  animation:floaty 8s ease-in-out infinite}
+.frame img{width:100%;height:auto;aspect-ratio:750/499;object-fit:cover;
+  filter:saturate(.96) contrast(1.05) brightness(.97)}
+.frame::after{content:"";position:absolute;left:0;right:0;top:-38%;height:30%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(49,224,240,0),rgba(49,224,240,.18),rgba(49,224,240,0));
+  animation:scan 6s linear infinite}
+@keyframes scan{0%{top:-38%}100%{top:112%}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:11px;
+  background:rgba(6,14,26,.84);backdrop-filter:blur(10px);border:1px solid rgba(120,190,255,.32);
+  font-size:12px;color:#d7e8fb;white-space:nowrap;box-shadow:0 10px 26px rgba(0,12,34,.5)}
+.chip b{font-family:"Space Grotesk",sans-serif;color:var(--cyan);font-size:12.5px;letter-spacing:.04em}
+.chip-tr{top:-15px;right:16px}
+.chip-bl{bottom:-16px;left:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:"Space Grotesk",sans-serif;
+  font-size:11px;letter-spacing:.28em;color:#9fd8ef;text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.hero h1{margin:20px 0 0;font-size:clamp(30px,4.3vw,58px);line-height:1.16;font-weight:900;letter-spacing:-.01em}
+.hero h1 .grad{background:linear-gradient(120deg,#8ff0ff 0%,#4fb4ff 45%,#2f7dff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(112%);animation:rise 1.05s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-sub{max-width:640px;margin-top:26px;font-size:clamp(14.5px,1.5vw,17px);color:#c2d2e8;font-weight:300;
+  opacity:0;animation:fadeUp .9s var(--ease) .55s forwards}
+.hero-sub b{color:#fff;font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-kpi{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,56px);margin-top:42px;
+  opacity:0;animation:fadeUp .9s var(--ease) .72s forwards}
+.kpi{display:flex;flex-direction:column;gap:2px;position:relative;padding-left:16px}
+.kpi::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--cyan),rgba(47,125,255,0))}
+.kpi b{font-family:"Space Grotesk",sans-serif;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.1;
+  color:#f2f8ff;letter-spacing:-.01em}
+.kpi b i{font-style:normal;font-size:.52em;color:var(--cyan);margin-left:2px}
+.kpi span{font-size:12.5px;color:var(--muted);letter-spacing:.05em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px;
+  opacity:0;animation:fadeUp .9s var(--ease) .9s forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:14.5px;
+  font-weight:500;transition:.4s var(--ease);position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(100deg,#1f6bff,#31e0f0);color:#03121f;font-weight:700;
+  box-shadow:0 12px 34px rgba(31,107,255,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(49,224,240,.42)}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);
+  transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn-primary:hover::after{transform:translateX(120%)}
+.btn-ghost{border:1px solid var(--line-strong);color:#dbe8fb;background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(49,224,240,.6);background:rgba(49,224,240,.08);transform:translateY(-2px)}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;display:flex;
+  flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.24em;color:#7f93b0;
+  font-family:"Space Grotesk",sans-serif;opacity:0;animation:fadeUp 1s .5s forwards}
+.scroll-hint i{width:1px;height:38px;background:linear-gradient(180deg,var(--cyan),transparent);position:relative;overflow:hidden}
+.scroll-hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:#fff;
+  animation:scrollDown 2s infinite}
+@keyframes scrollDown{0%{top:-40%}60%,100%{top:100%}}
+
+/* ===== 资质跑马灯 ===== */
+.marquee{position:relative;border-block:1px solid var(--line);background:rgba(9,17,31,.6);overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:slide 34s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-item{display:flex;align-items:center;gap:12px;padding:16px 34px;font-size:13px;color:#b9cae2;white-space:nowrap}
+.marquee-item svg{flex:0 0 auto;color:var(--cyan);opacity:.9}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ===== 区块标题 ===== */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;
+  margin-bottom:clamp(40px,5vw,64px)}
+.sec-idx{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.28em;color:var(--cyan);opacity:.85}
+.sec-head h2{margin-top:10px;font-size:clamp(26px,3.4vw,42px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
+.sec-head h2 em{font-style:normal;background:linear-gradient(100deg,#8fd4ff,#2f7dff 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{max-width:430px;font-size:14px;color:var(--muted);font-weight:300;line-height:1.9}
+
+/* ===== 关于 ===== */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
+.about-copy p{color:#c2d2e8;font-size:15.5px;font-weight:300;line-height:2}
+.about-copy p+p{margin-top:16px}
+.about-copy strong{color:#fff;font-weight:500}
+.about-points{display:grid;gap:1px;margin-top:34px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.point{display:flex;gap:16px;padding:20px 22px;background:rgba(8,15,28,.92);transition:background .4s}
+.point:hover{background:rgba(16,32,56,.92)}
+.point-ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(49,224,240,.1);border:1px solid rgba(49,224,240,.28);color:var(--cyan)}
+.point b{display:block;font-size:14.5px;font-weight:700;margin-bottom:3px}
+.point p{font-size:13px;color:var(--muted);font-weight:300;line-height:1.8}
+.figure{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  background:#0a1424}
+.figure img{width:100%;height:clamp(300px,44vw,470px);object-fit:cover;filter:saturate(.85) brightness(.92);
+  transition:transform 1.2s var(--ease),filter .6s}
+.figure:hover img{transform:scale(1.05);filter:saturate(1) brightness(1)}
+.figure::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(5,9,18,.72),transparent 52%)}
+.corner{position:absolute;width:22px;height:22px;border:1px solid rgba(49,224,240,.7);z-index:2;pointer-events:none}
+.corner.tl{top:12px;left:12px;border-right:0;border-bottom:0}
+.corner.br{bottom:12px;right:12px;border-left:0;border-top:0}
+.badge-float{position:absolute;left:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:10px;
+  padding:10px 16px;border-radius:12px;background:rgba(6,14,26,.72);backdrop-filter:blur(10px);
+  border:1px solid rgba(120,190,255,.3);font-size:12.5px;color:#d5e6fb}
+.badge-float b{font-family:"Space Grotesk",sans-serif;font-size:13px;color:var(--cyan)}
+
+/* ===== 数字卡 ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(40px,5vw,58px)}
+.stat{position:relative;padding:26px 22px;border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(20,42,74,.5),rgba(8,15,28,.5));overflow:hidden;transition:.5s var(--ease)}
+.stat:hover{transform:translateY(-4px);border-color:rgba(49,224,240,.42);box-shadow:0 18px 40px rgba(2,10,26,.55)}
+.stat::before{content:"";position:absolute;top:0;left:0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(49,224,240,.8),transparent);opacity:0;transition:.5s}
+.stat:hover::before{opacity:1}
+.stat b{font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.2vw,38px);font-weight:700;line-height:1;
+  color:#f4f9ff}
+.stat b i{font-style:normal;font-size:.5em;color:var(--cyan);margin-left:2px}
+.stat span{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+
+/* ===== 产品 ===== */
+.products{background:linear-gradient(180deg,var(--bg) 0%,#060d1a 40%,var(--bg) 100%)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px;padding:6px;border:1px solid var(--line);
+  border-radius:999px;width:fit-content;background:rgba(255,255,255,.02)}
+.tab{padding:10px 22px;border-radius:999px;font-size:13.5px;color:#a9bcd6;border:0;background:transparent;
+  cursor:pointer;transition:.4s var(--ease);font-family:inherit;white-space:nowrap}
+.tab:hover{color:#e8f2ff}
+.tab.active{color:#04121f;font-weight:700;background:linear-gradient(100deg,#31e0f0,#5fa8ff);
+  box-shadow:0 8px 22px rgba(49,224,240,.26)}
+.panel{display:none}
+.panel.active{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,4vw,56px);align-items:center;
+  animation:panelIn .7s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.shot{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  background:#ffffff;
+  display:grid;place-items:center;min-height:clamp(300px,40vw,430px);padding:22px}
+.shot img{max-height:clamp(240px,32vw,360px);width:auto;object-fit:contain;
+  transition:transform .8s var(--ease)}
+.shot:hover img{transform:scale(1.05) translateY(-4px)}
+.shot img.blend{mix-blend-mode:multiply}
+.shot .tag{position:absolute;top:16px;left:16px;z-index:2;font-size:11px;letter-spacing:.16em;
+  padding:6px 12px;border-radius:999px;background:rgba(8,20,38,.82);color:#9fe8f6;
+  font-family:"Space Grotesk",sans-serif;border:1px solid rgba(49,224,240,.35)}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(120,160,220,.1)}
+.panel-body h3{font-size:clamp(20px,2.4vw,27px);font-weight:900;letter-spacing:-.01em}
+.panel-body .lead-line{display:flex;align-items:center;gap:12px;margin:10px 0 22px}
+.panel-body .lead-line i{display:block;width:52px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.panel-body .lead-line span{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.24em;color:var(--muted)}
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 22px;list-style:none}
+.plist li{position:relative;padding:11px 0 11px 20px;font-size:14px;color:#c6d5ea;font-weight:300;
+  border-bottom:1px solid rgba(120,160,220,.1);transition:.35s var(--ease)}
+.plist li::before{content:"";position:absolute;left:0;top:20px;width:7px;height:7px;border-radius:2px;
+  background:rgba(49,224,240,.4);transform:rotate(45deg);transition:.35s}
+.plist li:hover{color:#fff;padding-left:24px}
+.plist li:hover::before{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.panel-note{margin-top:24px;font-size:13px;color:var(--muted);font-weight:300;
+  padding-left:14px;border-left:1px solid rgba(49,224,240,.4)}
+
+/* ===== 研发优势 ===== */
+.rd{position:relative;overflow:hidden}
+.rd-panel{margin-top:8px;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  background:linear-gradient(140deg,rgba(11,28,52,.9),rgba(6,12,24,.92));position:relative}
+.rd-panel::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(120,170,230,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(120,170,230,.055) 1px,transparent 1px);
+  background-size:44px 44px;pointer-events:none}
+.rd-grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
+.rd-item{padding:clamp(24px,3vw,38px);background:rgba(7,15,28,.86);transition:.45s var(--ease)}
+.rd-item:hover{background:rgba(14,32,58,.92)}
+.rd-item .num{font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.2em;color:rgba(49,224,240,.75)}
+.rd-item h4{margin:14px 0 10px;font-size:16.5px;font-weight:700;display:flex;align-items:center;gap:10px}
+.rd-item h4::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);flex:0 0 auto}
+.rd-item p{font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.9}
+.rd-visual{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.rd-visual .figure{background:#ffffff;display:grid;place-items:center;padding:20px}
+.rd-visual .figure img{width:auto;max-width:100%;height:clamp(168px,20vw,238px);object-fit:contain;
+  mix-blend-mode:multiply}
+.rd-visual .figure::after{display:none}
+.rd-visual .badge-float{background:rgba(6,14,26,.86)}
+
+/* ===== 服务 ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:10px}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:34px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(49,224,240,.55),rgba(47,125,255,.55),transparent)}
+.step{position:relative;padding:0 clamp(8px,1.4vw,20px);text-align:center}
+.step-orb{width:68px;height:68px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;
+  position:relative;background:radial-gradient(circle at 50% 35%,rgba(49,224,240,.2),rgba(10,26,50,.9));
+  border:1px solid rgba(120,190,255,.35);transition:.5s var(--ease)}
+.step:hover .step-orb{transform:translateY(-6px);border-color:rgba(49,224,240,.75);
+  box-shadow:0 0 34px rgba(49,224,240,.3)}
+.step-orb b{font-family:"Space Grotesk",sans-serif;font-size:19px;color:#c9f6ff}
+.step h4{font-size:15.5px;font-weight:700;margin-bottom:8px}
+.step p{font-size:12.8px;color:var(--muted);font-weight:300;line-height:1.85}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:clamp(44px,5vw,64px)}
+.gallery .figure img{height:clamp(210px,24vw,300px)}
+.figure.fit{background:#fff;display:grid;place-items:center;padding:14px;min-height:clamp(220px,26vw,310px)}
+.figure.fit img{width:auto;max-width:100%;height:clamp(190px,21vw,268px);object-fit:contain;
+  }
+.figure.fit::after{display:none}
+
+/* 服务承诺卡 */
+.promise{border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,36px);
+  background:linear-gradient(155deg,rgba(20,44,80,.55),rgba(7,14,26,.75));position:relative;overflow:hidden;
+  min-height:clamp(220px,26vw,310px)}
+.promise::before{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(49,224,240,.16),transparent 68%)}
+.promise h4{position:relative;font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.promise h4::before{content:"";width:16px;height:1px;background:var(--cyan)}
+.promise ul{position:relative;list-style:none;display:grid;gap:15px;margin-top:22px}
+.promise li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:#c6d5ea;font-weight:300;line-height:1.6}
+.promise li svg{flex:0 0 auto;color:var(--cyan);margin-top:3px}
+.gallery .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;
+  background:linear-gradient(0deg,rgba(4,10,20,.92),rgba(4,10,20,.5) 60%,transparent);
+  font-size:12.5px;color:#dbe9fb;letter-spacing:.04em}
+
+/* ===== 联系 ===== */
+.contact{position:relative;overflow:hidden}
+.contact-card{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(90,160,240,.28);
+  background:linear-gradient(130deg,rgba(16,44,86,.92),rgba(6,12,24,.96) 55%,rgba(10,30,60,.9));
+  padding:clamp(30px,4.6vw,62px)}
+.contact-card::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+  border-radius:50%;background:radial-gradient(circle,rgba(49,224,240,.22),transparent 65%);pointer-events:none}
+.contact-card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(120,170,230,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(120,170,230,.05) 1px,transparent 1px);
+  background-size:40px 40px;
+  -webkit-mask-image:radial-gradient(circle at 80% 10%,#000,transparent 70%);
+  mask-image:radial-gradient(circle at 80% 10%,#000,transparent 70%)}
+.contact-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,56px);
+  align-items:center}
+.contact h2{font-size:clamp(25px,3.4vw,40px);font-weight:900;line-height:1.28}
+.contact h2 span{display:block;font-size:.42em;font-weight:300;color:#9fb6d2;margin-top:14px;letter-spacing:.02em}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.info-list{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.info-row{display:flex;gap:14px;align-items:flex-start;padding:17px 20px;background:rgba(6,13,25,.86)}
+.info-row .k{font-size:11px;letter-spacing:.16em;color:#7f93b0;font-family:"Space Grotesk",sans-serif;
+  flex:0 0 68px;padding-top:3px}
+.info-row .v{font-size:14px;color:#dfeaf8;line-height:1.7}
+.info-row .v a{transition:color .3s}
+.info-row .v a:hover{color:var(--cyan)}
+
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);padding:38px 0 30px;background:#040810}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-size:12px;color:#7488a4}
+.foot .links{display:flex;gap:20px;flex-wrap:wrap}
+.foot a:hover{color:var(--cyan)}
+
+/* ===== 滚动出现 ===== */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);
+  transition-delay:var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ===== 响应式 ===== */
+@media(max-width:1000px){
+  .about-grid,.panel.active,.contact-in{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .rd-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr);gap:34px 0}
+  .steps::before{display:none}
+  .hero{min-height:auto}
+  .hero-in{grid-template-columns:1fr}
+  .hero-visual{margin-top:34px}
+  .hero-bg{inset:-4%}
+}
+@media(max-width:760px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  .gallery{grid-template-columns:1fr}
+  .plist{grid-template-columns:1fr}
+  .rd-visual{grid-template-columns:1fr}
+  .tabs{border-radius:16px;width:100%;justify-content:flex-start;overflow-x:auto}
+  .hero h1 .line span{transform:none;animation:none}
+  .hero-sub,.hero-kpi,.hero-actions{opacity:1;animation:none}
+  .scroll-hint{display:none}
+  section{padding:60px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  [data-reveal]{opacity:1;transform:none}
+  .hero h1 .line span{transform:none}
+  .hero-sub,.hero-kpi,.hero-actions,.scroll-hint{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ===== 导航 ===== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="logo-mark"><span>精<br>创</span></span>
+      <span class="brand-txt">
+        <b>河北精创仪器制造有限公司</b>
+        <em>JINGCHUANG INSTRUMENT</em>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">关于精创</a>
+      <a href="#products">产品中心</a>
+      <a href="#rd">研发与优势</a>
+      <a href="#service">服务与支持</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+    <a class="nav-cta" href="tel:03174652711"><span class="dot-live"></span><span>0317-4652711</span></a>
+    <button class="burger" id="burger" aria-label="打开菜单"><i></i><i></i><i></i></button>
+  </div>
+  <div class="mobile-menu wrap" id="mobileMenu">
+    <a href="#about">关于精创</a>
+    <a href="#products">产品中心</a>
+    <a href="#rd">研发与优势</a>
+    <a href="#service">服务与支持</a>
+    <a href="#contact">联系我们</a>
+    <a href="tel:03174652711" style="color:#31e0f0">拨打电话 0317-4652711</a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <img src="assets/hero-factory.jpg" alt="">
+  </div>
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow">HEBEI JINGCHUANG INSTRUMENT · EST. 2016</span>
+      <h1>
+        <span class="line"><span>精于测，创于新</span></span>
+        <span class="line"><span class="grad">工程检测仪器制造</span></span>
+      </h1>
+      <p class="hero-sub">
+        专注 <b>公路、铁路与建筑工程检测仪器</b>，以及大专院校、科研机构试验仪器的研发、生产与销售。
+        七大类产品，约 20 项专利与软著，可按需定制，支持 OEM / ODM。
+      </p>
+      <div class="hero-kpi">
+        <div class="kpi"><b>2016</b><span>公司成立</span></div>
+        <div class="kpi"><b>20<i>+</i></b><span>专利与软著</span></div>
+        <div class="kpi"><b>7<i>类</i></b><span>产品系列</span></div>
+        <div class="kpi"><b>ISO<i>9001</i></b><span>质量体系认证</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#products">
+          <span>浏览产品中心</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#contact"><span>获取选型与报价</span></a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="frame">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <img src="assets/hero-factory.jpg" alt="精创仪器生产车间内的试验机设备">
+      </div>
+      <div class="chip chip-tr"><span>车间实拍</span></div>
+      <div class="chip chip-bl"><b>YANTODA</b><span>自主品牌</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><i></i><span>SCROLL</span></div>
+</section>
+
+<!-- ===== 资质跑马灯 ===== -->
+<div class="marquee">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>国家级高新技术企业</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>科技型中小企业</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>ISO 9001:2015 质量管理体系</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>进出口资质</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>MIC 钻石会员</span></div>
+    <div class="marquee-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>支持 OEM / ODM 定制</span></div>
+  </div>
+</div>
+
+<!-- ===== 关于 ===== -->
+<section id="about">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">01 / ABOUT</span>
+        <h2>关于<em>精创</em></h2>
+      </div>
+      <p>一家专注工程检测仪器与科研试验仪器的制造企业，从研发设计到生产装配、检测校准与售后维保，全流程自有把控。</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy" data-reveal>
+        <p>
+          精创仪器成立于 <strong>2016 年</strong>，坐落于河北省沧州市献县，是一家从事公路、铁路与建筑工程检测仪器，
+          以及大专院校、科研机构试验仪器<strong>研发、生产与销售</strong>的制造企业。
+        </p>
+        <p>
+          产品服务于工程检测单位、院校与科研机构，客户遍及全国各省市，并出口海外；
+          拥有自主品牌 <strong>YANTODA</strong>，可根据客户需求提供定制化开发。
+        </p>
+        <div class="about-points">
+          <div class="point">
+            <span class="point-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div><b>质量保证</b><p>建立完整质量体系，产品经多道检测与测试；通过 ISO9001:2015 质量管理体系认证，确保性能稳定可靠。</p></div>
+          </div>
+          <div class="point">
+            <span class="point-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            <div><b>客户服务</b><p>提供设备维修保养、试验室规划设计、零件供应、改造维修、设备联网及数据自动处理等配套支持。</p></div>
+          </div>
+          <div class="point">
+            <span class="point-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg>
+            </span>
+            <div><b>持续发展</b><p>布局专利与自研软件，获评高新技术企业与科技型中小企业，具备进出口资质，产品出口海外。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure" data-reveal style="--d:.12s">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <img src="assets/line-production.jpg" alt="精创仪器车间内整机装配现场">
+        <div class="badge-float"><span>ISO</span><b>9001:2015</b><span>质量体系认证</span></div>
+      </div>
+    </div>
+
+    <div class="stats" data-reveal>
+      <div class="stat"><b data-count="2016" data-plain="1">0</b><span>创立年份</span></div>
+      <div class="stat"><b data-count="20">0<i>+</i></b><span>专利软著</span></div>
+      <div class="stat"><b data-count="7">0<i>类</i></b><span>产品系列</span></div>
+      <div class="stat"><b data-count="100">0<i>%</i></b><span>出厂逐台检测</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 产品中心 ===== -->
+<section id="products" class="products">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">02 / PRODUCTS</span>
+        <h2>产品<em>中心</em></h2>
+      </div>
+      <p>覆盖工程检测、院校科研多类试验仪器与配套设备，可按项目需求定制。</p>
+    </div>
+
+    <div class="tabs" id="tabs" data-reveal>
+      <button class="tab active" data-tab="0">土工与公路检测仪器</button>
+      <button class="tab" data-tab="1">材料与建筑工程试验机</button>
+      <button class="tab" data-tab="2">专用与无损检测设备</button>
+    </div>
+
+    <!-- 面板 1 -->
+    <div class="panel active" data-panel="0">
+      <div class="shot">
+        <span class="tag">GEOTECHNICAL</span>
+        <img class="blend" src="assets/product-marshall.jpg" alt="电脑数控马歇尔稳定度测定仪">
+      </div>
+      <div class="panel-body">
+        <h3>土工与公路检测仪器</h3>
+        <div class="lead-line"><i></i><span>MAIN PRODUCT</span></div>
+        <ul class="plist">
+          <li>多功能电动击实仪</li>
+          <li>液压成型脱模一体机</li>
+          <li>电动砂当量仪</li>
+          <li>TC-20 系列路面材料强度测定仪</li>
+          <li>数字式马歇尔稳定度仪</li>
+          <li>表面振动压实仪</li>
+          <li>液压电动脱模器</li>
+          <li>配套击实仪智能操作软件</li>
+        </ul>
+        <p class="panel-note">适用于路基、路面材料的击实、成型、脱模与强度测定，配套自研软件完成数据采集与处理。</p>
+      </div>
+    </div>
+
+    <!-- 面板 2 -->
+    <div class="panel" data-panel="1">
+      <div class="shot">
+        <span class="tag">MATERIAL TEST</span>
+        <img src="assets/product-machine.jpg" alt="材料与建筑工程试验机">
+      </div>
+      <div class="panel-body">
+        <h3>材料与建筑工程试验机</h3>
+        <div class="lead-line"><i></i><span>MAIN PRODUCT</span></div>
+        <ul class="plist">
+          <li>材料试验机</li>
+          <li>压力机</li>
+          <li>拉力机</li>
+          <li>硬度计系列</li>
+          <li>GW-40C 钢筋反复弯曲试验机</li>
+          <li>水泥软练设备</li>
+          <li>砼砂石分析仪器</li>
+          <li>取芯及无损检测设备</li>
+          <li>桥梁、隧道、大坝检测仪器</li>
+        </ul>
+        <p class="panel-note">面向水泥、混凝土、钢筋及结构构件的力学性能检测，覆盖试验室从制样到检测的完整链路。</p>
+      </div>
+    </div>
+
+    <!-- 面板 3 -->
+    <div class="panel" data-panel="2">
+      <div class="shot">
+        <span class="tag">NDT &amp; SPECIAL</span>
+        <img class="blend" src="assets/product-pile.jpg" alt="RS-Hi(p) 高低应变桩基检测仪">
+      </div>
+      <div class="panel-body">
+        <h3>专用与无损检测设备</h3>
+        <div class="lead-line"><i></i><span>MAIN PRODUCT</span></div>
+        <ul class="plist">
+          <li>RS-Hi(p) 高低应变桩基检测仪</li>
+          <li>墙体稳态热传递性质测定仪</li>
+          <li>沥青结合料韧性测试仪</li>
+          <li>温升试验仪</li>
+          <li>电源负载控制柜</li>
+          <li>开关插座寿命试验机</li>
+          <li>配套数据采集系统</li>
+        </ul>
+        <p class="panel-note">面向桩基完整性、墙体热工性能、电工电器可靠性等专项检测，支持配套数据采集与二次开发。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 研发与优势 ===== -->
+<section id="rd" class="rd">
+  <div class="orb" style="width:420px;height:420px;left:-160px;top:10%;background:rgba(31,107,255,.18)"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">03 / R&amp;D</span>
+        <h2>研发与<em>优势</em></h2>
+      </div>
+      <p>专利、软件、质量体系与市场资质，构成精创仪器的核心支撑。</p>
+    </div>
+
+    <div class="rd-panel" data-reveal>
+      <div class="rd-grid">
+        <div class="rd-item">
+          <span class="num">/ 01</span>
+          <h4>研发专利支撑</h4>
+          <p>约 20 项专利，含发明专利与多项授权实用新型，覆盖路面材料测定、温升试验、热传递测定等方向。</p>
+        </div>
+        <div class="rd-item">
+          <span class="num">/ 02</span>
+          <h4>自研软件配套</h4>
+          <p>自研击实仪智能操作软件与路面材料强度数据分析系统，支持数据采集、处理与结果输出。</p>
+        </div>
+        <div class="rd-item">
+          <span class="num">/ 03</span>
+          <h4>质量体系保障</h4>
+          <p>通过 ISO9001:2015 质量管理体系认证，产品经多道检测，性能稳定可靠。</p>
+        </div>
+        <div class="rd-item">
+          <span class="num">/ 04</span>
+          <h4>资质与市场</h4>
+          <p>高新技术企业、科技型中小企业；客户遍及全国并出口海外，可提供 OEM / ODM 合作。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rd-visual">
+      <div class="figure" data-reveal>
+        <span class="corner tl"></span><span class="corner br"></span>
+        <img src="assets/device-compaction.jpg" alt="表面振动压实仪">
+        <div class="badge-float"><b>专利技术</b><span>路面材料测定方向</span></div>
+      </div>
+      <div class="figure" data-reveal style="--d:.12s">
+        <span class="corner tl"></span><span class="corner br"></span>
+        <img src="assets/mold-demold.jpg" alt="液压电动脱模器">
+        <div class="badge-float"><b>自研软件</b><span>数据采集与处理</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 服务与支持 ===== -->
+<section id="service">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <span class="sec-idx">04 / SERVICE</span>
+        <h2>服务与<em>支持</em></h2>
+      </div>
+      <p>从研发设计到售后维保，四个环节全程负责，交付的不只是一台设备。</p>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-reveal>
+        <div class="step-orb"><b>01</b></div>
+        <h4>研发设计</h4>
+        <p>按工程检测与科研需求开发仪器与配套软件</p>
+      </div>
+      <div class="step" data-reveal style="--d:.1s">
+        <div class="step-orb"><b>02</b></div>
+        <h4>生产制造</h4>
+        <p>试验机与检测仪器装配生产，覆盖七大类产品</p>
+      </div>
+      <div class="step" data-reveal style="--d:.2s">
+        <div class="step-orb"><b>03</b></div>
+        <h4>检测校准</h4>
+        <p>出厂前多道检测与测试，保障性能稳定可靠</p>
+      </div>
+      <div class="step" data-reveal style="--d:.3s">
+        <div class="step-orb"><b>04</b></div>
+        <h4>售后维保</h4>
+        <p>零件供应、改造维修、保养与数据处理支持</p>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="promise" data-reveal>
+        <h4>客户服务</h4>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>设备维修保养与改造维修</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>试验室规划设计</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>零件供应与备件支持</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>设备联网与数据自动处理</span></li>
+        </ul>
+      </div>
+      <div class="figure fit" data-reveal style="--d:.1s">
+        <img src="assets/lab-equipment.jpg" alt="土工试验设备">
+        <div class="cap">土工试验设备</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 联系 ===== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-card" data-reveal>
+      <div class="contact-in">
+        <div>
+          <span class="sec-idx">05 / CONTACT</span>
+          <h2 style="margin-top:14px">需要选型建议或定制方案？
+            <span>告诉我们测试对象、执行标准与预算，我们提供配置清单与交期说明。</span>
+          </h2>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="tel:15831730098">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+              <span>158 3173 0098</span>
+            </a>
+            <a class="btn btn-ghost" href="tel:03174652711"><span>座机 0317-4652711</span></a>
+          </div>
+        </div>
+        <div class="info-list">
+          <div class="info-row"><span class="k">COMPANY</span><span class="v">河北精创仪器制造有限公司</span></div>
+          <div class="info-row"><span class="k">BRAND</span><span class="v">YANTODA · JINGCHUANG INSTRUMENT</span></div>
+          <div class="info-row"><span class="k">ADDRESS</span><span class="v">河北省沧州市献县河城街镇周官屯村 171 号</span></div>
+          <div class="info-row"><span class="k">TEL</span><span class="v"><a href="tel:03174652711">0317-4652711</a> / <a href="tel:15831730098">15831730098</a></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 河北精创仪器制造有限公司 · 工程检测仪器研发制造</span>
+    <span class="links">
+      <a href="#about">关于精创</a>
+      <a href="#products">产品中心</a>
+      <a href="#service">服务与支持</a>
+      <a href="#top">回到顶部</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 滚动进度 + 导航状态 */
+  var nav = document.getElementById('nav');
+  var bar = document.getElementById('progress');
+  var heroMedia = document.querySelector('.hero-media');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || document.documentElement.scrollTop;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+      nav.classList.toggle('scrolled', y > 24);
+      if(heroMedia && y < window.innerHeight * 1.2 && !reduce){
+        heroMedia.style.transform = 'translate3d(0,' + (y * 0.16) + 'px,0)';
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* 移动端菜单 */
+  var burger = document.getElementById('burger');
+  var mm = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){ mm.classList.toggle('open'); });
+  mm.addEventListener('click', function(e){ if(e.target.tagName === 'A') mm.classList.remove('open'); });
+
+  /* 滚动出现 */
+  var items = document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* 数字滚动 */
+  function runCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var plain = el.getAttribute('data-plain') === '1';
+    var suffix = el.querySelector('i') ? el.querySelector('i').outerHTML : '';
+    var dur = 1200, t0 = null;
+    function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      var v = Math.round(target * e);
+      el.innerHTML = (plain ? v : v) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if('IntersectionObserver' in window && !reduce){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){ runCount(en.target); io2.unobserve(en.target); }
+      });
+    }, {threshold:.6});
+    counters.forEach(function(el){ io2.observe(el); });
+  } else {
+    counters.forEach(function(el){
+      var s = el.querySelector('i') ? el.querySelector('i').outerHTML : '';
+      el.innerHTML = el.getAttribute('data-count') + s;
+    });
+  }
+
+  /* 产品切换 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      var i = t.getAttribute('data-tab');
+      panels.forEach(function(p){
+        p.classList.toggle('active', p.getAttribute('data-panel') === i);
+      });
+    });
+  });
+
+  /* 跑马灯内容复制一份，保证无缝 */
+  var track = document.getElementById('marquee');
+  if(track){ track.innerHTML = track.innerHTML + track.innerHTML; }
+
+  /* Hero 粒子网络 */
+  var cvs = document.getElementById('heroCanvas');
+  if(cvs && !reduce){
+    var ctx = cvs.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var pts = [], W = 0, H = 0, raf = null, visible = true;
+
+    function resize(){
+      var box = cvs.getBoundingClientRect();
+      W = box.width; H = box.height;
+      cvs.width = Math.floor(W * dpr); cvs.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(76, Math.max(26, Math.round(W / 22)));
+      pts = [];
+      for(var i = 0; i < n; i++){
+        pts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .26, vy: (Math.random() - .5) * .26,
+          r: Math.random() * 1.5 + .6
+        });
+      }
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for(var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(120,220,250,.55)';
+        ctx.fill();
+        for(var j = i + 1; j < pts.length; j++){
+          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y;
+          var d2 = dx * dx + dy * dy;
+          if(d2 < 19000){
+            var a = (1 - d2 / 19000) * .22;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = 'rgba(90,170,235,' + a + ')';
+            ctx.lineWidth = .7;
+            ctx.stroke();
+          }
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    }
+
+    function start(){ if(!raf) { resize(); draw(); } }
+    function stop(){ if(raf){ cancelAnimationFrame(raf); raf = null; } }
+
+    resize();
+    start();
+    var rz;
+    window.addEventListener('resize', function(){
+      clearTimeout(rz);
+      rz = setTimeout(function(){ resize(); }, 220);
+    });
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden) stop(); else start();
+    });
+    if('IntersectionObserver' in window){
+      var io3 = new IntersectionObserver(function(es){
+        es.forEach(function(en){ if(en.isIntersecting) start(); else stop(); });
+      }, {threshold:0});
+      io3.observe(cvs);
+      var _ = visible;
+    }
+  }
+})();
+</script>
+</body>
+</html>
+
